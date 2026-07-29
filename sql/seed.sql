@@ -37,3 +37,5 @@ VALUES
 (1, 'Java'),
 (1, 'SQL'),
 (2, 'Python');
+
+-----

@@ -43,3 +43,53 @@ CREATE TABLE courses (
     FOREIGN KEY (student_id)
     REFERENCES students(id)
 );
+
+-----------------------------
+
+-- PostgreSQL Mini Project
+-- Create the Job Tracker database schema
+
+DROP SCHEMA public CASCADE;
+CREATE SCHEMA public;
+
+-- Create the users table
+
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT NOW()
+);
+
+-- Create the jobs table
+
+CREATE TABLE jobs (
+    id SERIAL PRIMARY KEY,
+    user_id INTEGER NOT NULL,
+    company VARCHAR(255) NOT NULL,
+    role VARCHAR(255) NOT NULL,
+    status VARCHAR(50) NOT NULL,
+    applied_date DATE,
+    notes TEXT,
+
+    CONSTRAINT fk_user
+        FOREIGN KEY (user_id)
+        REFERENCES users(id)
+        ON DELETE CASCADE
+);
+
+-- Create the interviews table
+
+CREATE TABLE interviews (
+    id SERIAL PRIMARY KEY,
+    job_id INTEGER NOT NULL,
+    interview_date DATE NOT NULL,
+    interview_type VARCHAR(100),
+    result VARCHAR(50),
+    notes TEXT,
+
+    CONSTRAINT fk_job
+        FOREIGN KEY (job_id)
+        REFERENCES jobs(id)
+        ON DELETE CASCADE
+);

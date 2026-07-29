@@ -176,3 +176,84 @@ SELECT grade,
 FROM students
 GROUP BY grade
 ORDER BY average_marks DESC;
+
+----
+-- Practice SELECT and JOIN queries
+
+-- Display all users
+
+SELECT * FROM users;
+
+-- Display all jobs
+
+SELECT * FROM jobs;
+
+-- Display all interviews
+
+SELECT * FROM interviews;
+
+-- Show every user with their job applications
+
+SELECT
+    users.id,
+    users.email,
+    jobs.company,
+    jobs.role,
+    jobs.status
+FROM users
+JOIN jobs
+ON users.id = jobs.user_id;
+
+-- Show interview details for every job
+
+SELECT
+    users.email,
+    jobs.company,
+    jobs.role,
+    interviews.interview_date,
+    interviews.interview_type,
+    interviews.result
+FROM users
+JOIN jobs
+ON users.id = jobs.user_id
+JOIN interviews
+ON jobs.id = interviews.job_id;
+
+-- Count the number of jobs in each status
+
+SELECT
+    status,
+    COUNT(*) AS total_jobs
+FROM jobs
+GROUP BY status;
+
+-- Display all unique companies
+
+SELECT DISTINCT company
+FROM jobs;
+
+-- Display jobs applied after July 20, 2026
+
+SELECT *
+FROM jobs
+WHERE applied_date > '2026-07-20';
+
+-- Display only users who received an offer
+
+SELECT
+    users.email,
+    jobs.company,
+    jobs.role
+FROM users
+JOIN jobs
+ON users.id = jobs.user_id
+WHERE jobs.status = 'Offer';
+
+-- Test ON DELETE CASCADE
+
+DELETE FROM users
+WHERE id = 5;
+
+SELECT * FROM jobs;
+
+SELECT * FROM interviews;
