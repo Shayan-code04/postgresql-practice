@@ -44,7 +44,6 @@ CREATE TABLE courses (
     REFERENCES students(id)
 );
 
------------------------------
 
 -- PostgreSQL Mini Project
 -- Create the Job Tracker database schema
@@ -93,3 +92,69 @@ CREATE TABLE interviews (
         REFERENCES jobs(id)
         ON DELETE CASCADE
 );
+
+-- View all users
+SELECT * FROM users;
+
+-- View all jobs
+SELECT * FROM jobs;
+
+-- Inner Join
+SELECT
+    users.id,
+    users.email,
+    jobs.company,
+    jobs.status
+FROM users
+JOIN jobs
+ON users.id = jobs.user_id;
+
+-- Find all Applied jobs
+SELECT *
+FROM jobs
+WHERE status = 'Applied';
+
+-- Find all jobs for a specific user
+SELECT *
+FROM jobs
+WHERE user_id = 1;
+
+-- Count jobs by status
+SELECT
+    status,
+    COUNT(*) AS total_jobs
+FROM jobs
+GROUP BY status;
+
+-- Count jobs for each user
+SELECT
+    user_id,
+    COUNT(*) AS total_jobs
+FROM jobs
+GROUP BY user_id;
+
+-- EXPLAIN ANALYZE Examples
+
+EXPLAIN ANALYZE
+SELECT *
+FROM jobs
+WHERE user_id = 1;
+
+EXPLAIN ANALYZE
+SELECT *
+FROM users
+WHERE email = 'raj@example.com';
+
+EXPLAIN ANALYZE
+SELECT *
+FROM jobs
+WHERE status = 'Applied';
+
+EXPLAIN ANALYZE
+SELECT
+    users.email,
+    jobs.company,
+    jobs.status
+FROM users
+JOIN jobs
+ON users.id = jobs.user_id;
